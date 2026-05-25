@@ -1,0 +1,1387 @@
+/* ==========================================================================
+   Antigravity 3D Peg Solitaire - Stylesheet
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Design System & Variables
+   -------------------------------------------------------------------------- */
+
+:root {
+  /* Common variables */
+  --font-primary: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: 'Share Tech Mono', monospace;
+  
+  --transition-smooth: 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  --transition-bounce: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  
+  --board-width: 400px;
+  --board-height: 400px;
+  --board-depth: 28px;
+  
+  /* Active theme placeholders (overridden by theme classes) */
+  --bg-gradient: linear-gradient(135deg, #111, #222);
+  --panel-bg: rgba(255, 255, 255, 0.05);
+  --panel-border: 1px solid rgba(255, 255, 255, 0.1);
+  --panel-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --accent-color: #f59e0b;
+  --accent-glow: 0 0 15px rgba(245, 158, 11, 0.5);
+  
+  --board-bg: #8B5A2B;
+  --board-side-bg: #5C3815;
+  --board-border: rgba(232, 193, 90, 0.3);
+  --hole-bg: #1e130c;
+  --hole-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.6);
+  --hole-border: rgba(232, 193, 90, 0.5);
+  
+  --peg-color-1: linear-gradient(135deg, #ef4444, #991b1b);
+  --peg-color-2: linear-gradient(135deg, #f59e0b, #92400e);
+  --peg-glow-1: rgba(239, 68, 68, 0.5);
+  --peg-glow-2: rgba(245, 158, 11, 0.5);
+  
+  --btn-primary-bg: linear-gradient(135deg, #f59e0b, #d97706);
+  --btn-primary-hover: linear-gradient(135deg, #fbbf24, #f59e0b);
+  --btn-secondary-bg: rgba(255, 255, 255, 0.06);
+  --btn-secondary-hover: rgba(255, 255, 255, 0.12);
+}
+
+/* --------------------------------------------------------------------------
+   2. Theme Profiles
+   -------------------------------------------------------------------------- */
+
+/* --- RUSTIC WOOD THEME (Default) --- */
+.theme-wood {
+  --bg-gradient: radial-gradient(circle at center, #2e1a0c 0%, #120b05 100%);
+  --panel-bg: rgba(43, 26, 13, 0.55);
+  --panel-border: 1px solid rgba(139, 90, 43, 0.25);
+  --panel-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+  --text-main: #f8e8d8;
+  --text-muted: #c8b09c;
+  --accent-color: #e8c15a;
+  --accent-glow: 0 0 15px rgba(232, 193, 90, 0.4);
+  
+  --board-bg: radial-gradient(circle, #b88655 0%, #7c532b 100%);
+  --board-side-bg: #4d3118;
+  --board-border: rgba(232, 193, 90, 0.25);
+  --hole-bg: #1c1007;
+  --hole-shadow: inset 0 6px 12px rgba(0, 0, 0, 0.8), 0 1px 2px rgba(255, 255, 255, 0.1);
+  --hole-border: rgba(232, 193, 90, 0.6); /* Brass ring look */
+  
+  --peg-color-1: radial-gradient(circle at 35% 35%, #ff5252 0%, #b71c1c 70%, #5f0909 100%);
+  --peg-color-2: radial-gradient(circle at 35% 35%, #ffe082 0%, #ffb300 70%, #b27b00 100%);
+  --peg-glow-1: rgba(255, 82, 82, 0.3);
+  --peg-glow-2: rgba(255, 179, 0, 0.3);
+
+  --btn-primary-bg: linear-gradient(135deg, #b88655, #7c532b);
+  --btn-primary-hover: linear-gradient(135deg, #cda275, #8f6237);
+  --btn-primary-border: 1px solid rgba(232, 193, 90, 0.3);
+  --btn-secondary-bg: rgba(139, 90, 43, 0.15);
+  --btn-secondary-hover: rgba(139, 90, 43, 0.3);
+}
+
+/* --- CYBER NEON THEME --- */
+.theme-neon {
+  --bg-gradient: radial-gradient(circle at center, #0d081b 0%, #030207 100%);
+  --panel-bg: rgba(13, 9, 32, 0.75);
+  --panel-border: 1px solid rgba(0, 242, 254, 0.25);
+  --panel-shadow: 0 8px 32px rgba(0, 242, 254, 0.15);
+  --text-main: #e2f1ff;
+  --text-muted: #788fa5;
+  --accent-color: #00f2fe;
+  --accent-glow: 0 0 20px rgba(0, 242, 254, 0.8), 0 0 40px rgba(0, 242, 254, 0.3);
+  
+  --board-bg: radial-gradient(circle, #100f1c 20%, #06050b 100%);
+  --board-side-bg: #1c1a2e;
+  --board-border: rgba(0, 242, 254, 0.5);
+  --hole-bg: #030207;
+  --hole-shadow: inset 0 4px 10px rgba(0, 242, 254, 0.4), inset 0 2px 4px rgba(0, 0, 0, 0.9);
+  --hole-border: rgba(0, 242, 254, 0.4);
+  
+  --peg-color-1: radial-gradient(circle at 35% 35%, #ff007f 0%, #a10050 80%, #4c0026 100%);
+  --peg-color-2: radial-gradient(circle at 35% 35%, #00f2fe 0%, #007a9b 80%, #003c4f 100%);
+  --peg-glow-1: rgba(255, 0, 127, 0.8);
+  --peg-glow-2: rgba(0, 242, 254, 0.8);
+
+  --btn-primary-bg: linear-gradient(135deg, #ff007f, #b5005a);
+  --btn-primary-hover: linear-gradient(135deg, #ff409f, #ff007f);
+  --btn-primary-border: 1px solid rgba(255, 0, 127, 0.4);
+  --btn-secondary-bg: rgba(0, 242, 254, 0.08);
+  --btn-secondary-hover: rgba(0, 242, 254, 0.18);
+}
+
+/* --- AURORA FROST THEME --- */
+.theme-glass {
+  --bg-gradient: linear-gradient(135deg, #0b1120 0%, #151833 50%, #070a14 100%);
+  --panel-bg: rgba(255, 255, 255, 0.03);
+  --panel-border: 1px solid rgba(255, 255, 255, 0.08);
+  --panel-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  --accent-color: #38bdf8;
+  --accent-glow: 0 0 20px rgba(56, 189, 248, 0.5);
+  
+  --board-bg: rgba(255, 255, 255, 0.06);
+  --board-side-bg: rgba(255, 255, 255, 0.12);
+  --board-border: rgba(255, 255, 255, 0.2);
+  --hole-bg: rgba(10, 20, 40, 0.4);
+  --hole-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.5), 0 1px 1px rgba(255, 255, 255, 0.1);
+  --hole-border: rgba(255, 255, 255, 0.25);
+  
+  --peg-color-1: radial-gradient(circle at 35% 35%, #e0f2fe 0%, #38bdf8 60%, #0369a1 100%);
+  --peg-color-2: radial-gradient(circle at 35% 35%, #fef3c7 0%, #fbbf24 60%, #b45309 100%);
+  --peg-glow-1: rgba(56, 189, 248, 0.6);
+  --peg-glow-2: rgba(251, 191, 36, 0.6);
+
+  --btn-primary-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.03));
+  --btn-primary-hover: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.07));
+  --btn-primary-border: 1px solid rgba(255, 255, 255, 0.2);
+  --btn-secondary-bg: rgba(255, 255, 255, 0.02);
+  --btn-secondary-hover: rgba(255, 255, 255, 0.08);
+}
+
+/* --------------------------------------------------------------------------
+   3. Global Layout & Layout Framework
+   -------------------------------------------------------------------------- */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-primary);
+  background: var(--bg-gradient);
+  color: var(--text-main);
+  min-height: 100vh;
+  overflow-x: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background 1.5s ease;
+}
+
+/* Background Animations */
+.bg-effects {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+/* Aurora Glow - Glass Theme */
+.aurora-glow {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.08) 0%, rgba(99, 102, 241, 0.04) 40%, transparent 70%);
+  opacity: 0;
+  transform: translate(0, 0) scale(1);
+  transition: opacity 1.5s ease;
+}
+
+.theme-glass .aurora-glow {
+  opacity: 1;
+  animation: aurora-float 30s infinite alternate ease-in-out;
+}
+
+@keyframes aurora-float {
+  0% { transform: translate(-5%, -10%) scale(1) rotate(0deg); }
+  50% { transform: translate(5%, 10%) scale(1.1) rotate(180deg); }
+  100% { transform: translate(-5%, -5%) scale(1) rotate(360deg); }
+}
+
+/* Carbon grid texture - Cyber Neon Theme */
+.theme-neon .bg-effects {
+  background-image: 
+    linear-gradient(rgba(0, 242, 254, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 242, 254, 0.02) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: center;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 1400px;
+  min-height: 100vh;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 1;
+}
+
+/* --------------------------------------------------------------------------
+   4. Header & Navigation
+   -------------------------------------------------------------------------- */
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  background: var(--panel-bg);
+  border: var(--panel-border);
+  border-radius: 16px;
+  backdrop-filter: blur(12px);
+  box-shadow: var(--panel-shadow);
+  margin-bottom: 24px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-icon {
+  font-size: 24px;
+  color: var(--accent-color);
+  filter: drop-shadow(var(--accent-glow));
+}
+
+.logo h1 {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  font-family: var(--font-primary);
+}
+
+.logo h1 .accent {
+  color: var(--accent-color);
+  text-shadow: var(--accent-glow);
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Theme selector toggle */
+.theme-selector {
+  display: flex;
+  background: rgba(0,0,0,0.2);
+  border-radius: 20px;
+  padding: 4px;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+.theme-btn {
+  background: transparent;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all var(--transition-smooth);
+}
+
+.theme-btn:hover {
+  color: var(--text-main);
+  background: rgba(255,255,255,0.05);
+}
+
+.theme-btn.active {
+  background: var(--accent-color);
+  color: #000;
+  box-shadow: var(--accent-glow);
+}
+
+/* --------------------------------------------------------------------------
+   5. Buttons & Interactive Controls
+   -------------------------------------------------------------------------- */
+
+.control-btn, .action-btn {
+  font-family: var(--font-primary);
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 12px;
+  transition: all var(--transition-smooth);
+}
+
+.control-btn {
+  background: var(--btn-secondary-bg);
+  border: 1px solid rgba(255,255,255,0.05);
+  color: var(--text-main);
+  padding: 10px 16px;
+  font-size: 14px;
+}
+
+.control-btn:hover {
+  background: var(--btn-secondary-hover);
+  border-color: rgba(255,255,255,0.15);
+  transform: translateY(-2px);
+}
+
+#btn-mute {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.action-btn {
+  padding: 14px 24px;
+  font-size: 15px;
+  width: 100%;
+}
+
+.primary-btn {
+  background: var(--btn-primary-bg);
+  border: var(--btn-primary-border) !important;
+  color: var(--theme-wood-btn-text, var(--text-main));
+}
+
+.theme-wood .primary-btn {
+  color: #120b05;
+  font-weight: 700;
+}
+
+.theme-neon .primary-btn {
+  color: #000;
+  font-weight: 700;
+}
+
+.primary-btn:hover {
+  background: var(--btn-primary-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--accent-glow);
+}
+
+.primary-btn:active {
+  transform: translateY(0);
+}
+
+.secondary-btn {
+  background: var(--btn-secondary-bg);
+  border: 1px solid rgba(255,255,255,0.08);
+  color: var(--text-main);
+}
+
+.secondary-btn:hover:not(:disabled) {
+  background: var(--btn-secondary-hover);
+  border-color: var(--accent-color);
+  transform: translateY(-2px);
+}
+
+.secondary-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.compact-btn {
+  width: auto;
+  padding: 8px 16px;
+  font-size: 13px;
+  border-radius: 8px;
+}
+
+/* Custom Select Dropdown */
+.custom-select {
+  width: 100%;
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-main);
+  border-radius: 10px;
+  font-family: var(--font-primary);
+  font-size: 14px;
+  outline: none;
+  cursor: pointer;
+  transition: all var(--transition-smooth);
+}
+
+.custom-select:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 10px rgba(0, 242, 254, 0.2);
+}
+
+.custom-select option {
+  background: #111;
+  color: #fff;
+  padding: 8px;
+}
+
+/* --------------------------------------------------------------------------
+   6. Main Game Grid Layout
+   -------------------------------------------------------------------------- */
+
+.game-layout {
+  flex-grow: 1;
+  display: grid;
+  grid-template-columns: 280px 1fr 280px;
+  gap: 24px;
+  z-index: 1;
+}
+
+.game-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.panel-section {
+  background: var(--panel-bg);
+  border: var(--panel-border);
+  border-radius: 16px;
+  padding: 20px;
+  backdrop-filter: blur(12px);
+  box-shadow: var(--panel-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.panel-section h2 {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--text-muted);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding-bottom: 8px;
+  text-transform: uppercase;
+}
+
+/* Stats dashboard */
+.stats-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.stat-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.15);
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.stat-label {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.stat-value {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: bold;
+  color: var(--accent-color);
+  text-shadow: var(--accent-glow);
+}
+
+.history-controls {
+  flex-direction: row !important;
+  gap: 12px !important;
+}
+
+.history-controls .action-btn {
+  flex: 1;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.control-group label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* Right panel: Instructions */
+.instruction-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.instruction-list li {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--text-main);
+  position: relative;
+  padding-left: 20px;
+}
+
+.instruction-list li::before {
+  content: "•";
+  color: var(--accent-color);
+  font-size: 18px;
+  position: absolute;
+  left: 4px;
+  top: -2px;
+}
+
+/* Scoring panel */
+.scoring-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.legend-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  background: rgba(255, 255, 255, 0.02);
+  border-left: 3px solid transparent;
+}
+
+.legend-row.gold { border-left-color: #ffd700; color: #ffd700; background: rgba(255, 215, 0, 0.03); }
+.legend-row.silver { border-left-color: #c0c0c0; color: #e2e8f0; background: rgba(192, 192, 192, 0.03); }
+.legend-row.bronze { border-left-color: #cd7f32; color: #f59e0b; background: rgba(205, 127, 50, 0.03); }
+.legend-row.bad { border-left-color: #ef4444; color: #fca5a5; background: rgba(239, 68, 68, 0.03); }
+
+.peg-count {
+  font-weight: 700;
+}
+
+.peg-rank {
+  font-weight: 500;
+}
+
+/* --------------------------------------------------------------------------
+   7. 3D Scene / Viewport
+   -------------------------------------------------------------------------- */
+
+.play-space {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.02);
+  padding: 16px;
+  user-select: none;
+}
+
+.interaction-hint {
+  position: absolute;
+  top: 16px;
+  font-size: 12px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 6px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  pointer-events: none;
+  animation: hint-pulse 2s infinite ease-in-out;
+}
+
+@keyframes hint-pulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+.camera-footer {
+  position: absolute;
+  bottom: 16px;
+}
+
+.scene-viewport {
+  width: 100%;
+  height: 520px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1000px;
+  overflow: visible;
+  cursor: grab;
+}
+
+.scene-viewport:active {
+  cursor: grabbing;
+}
+
+.board-container-3d {
+  width: var(--board-width);
+  height: var(--board-height);
+  position: relative;
+  transform-style: preserve-3d;
+  /* Default isometric tilted view */
+  transform: rotateX(42deg) rotateY(0deg) rotateZ(-30deg);
+  transition: transform 0.1s ease-out; /* Damping dynamic rotation */
+}
+
+/* --------------------------------------------------------------------------
+   8. Extruded 3D Triangular Board Pedestal
+   -------------------------------------------------------------------------- */
+
+.board-3d {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  transform-style: preserve-3d;
+}
+
+/* Generic face properties */
+.board-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+/* Triangular top surface of the board */
+.board-top {
+  top: 0;
+  left: 0;
+  clip-path: polygon(50% 5%, 5% 83%, 95% 83%);
+  background: var(--board-bg);
+  border: 1px solid var(--board-border);
+  transform: translateZ(calc(var(--board-depth) / 2));
+  z-index: 2;
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.2);
+}
+
+/* Procedural Wood Grain on Top (Wood theme) */
+.theme-wood .board-top::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  filter: url(#wood-noise);
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+/* Cyber Neon Grid overlay (Neon theme) */
+.theme-neon .board-top::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(rgba(0, 242, 254, 0.15) 1px, transparent 0),
+    linear-gradient(rgba(0, 242, 254, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 242, 254, 0.05) 1px, transparent 1px);
+  background-size: 20px 20px;
+  background-position: center;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+/* Moving Aurora gradient overlay (Glass theme) */
+.theme-glass .board-top::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.2) 0%, rgba(99, 102, 241, 0.2) 50%, rgba(236, 72, 153, 0.2) 100%);
+  filter: url(#glass-noise);
+  pointer-events: none;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* 3D Borders around top triangle */
+.board-triangle-border {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  clip-path: polygon(50% 5%, 5% 83%, 95% 83%);
+  box-shadow: inset 0 0 0 6px var(--board-border);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.theme-neon .board-triangle-border {
+  box-shadow: inset 0 0 0 2px var(--board-border);
+  filter: drop-shadow(0 0 6px var(--accent-color));
+}
+
+/* --- SIDE WALLS ---
+   To create the extruded 3D thickness, we place three side rectangular faces
+   and fold them down along the outer triangle edges.
+-------------------------------------------------- */
+
+.board-side {
+  position: absolute;
+  height: var(--board-depth);
+  background: var(--board-side-bg);
+  box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.4);
+  transform-style: preserve-3d;
+  z-index: 1;
+}
+
+/* Bottom base edge (spanning horizontally from B to C)
+   Center is at x=200px, y=332px (which is y=83%)
+   Spans 360px wide (from 20px to 380px)
+   Folded 90deg outwards
+*/
+.board-side-bottom {
+  left: 20px;
+  top: calc(332px - var(--board-depth) / 2);
+  width: 360px;
+  transform: translateZ(0px) rotateX(-90deg);
+  transform-origin: center center;
+}
+
+/* Left diagonal edge (Apex to Bottom-left: (200, 20) to (20, 332))
+   Length is 360px. Angle of rotation around origin (200, 20) is 120deg
+   Folded 90deg outwards
+*/
+.board-side-left {
+  left: 200px;
+  top: calc(20px - var(--board-depth) / 2);
+  width: 360px;
+  transform-origin: left center;
+  transform: rotateZ(120deg) rotateX(-90deg);
+}
+
+/* Right diagonal edge (Apex to Bottom-right: (200, 20) to (380, 332))
+   Length is 360px. Angle of rotation around bottom-right origin is -120deg
+   Folded 90deg outwards
+*/
+.board-side-right {
+  left: 380px;
+  top: calc(332px - var(--board-depth) / 2);
+  width: 360px;
+  transform-origin: left center;
+  transform: rotateZ(-120deg) rotateX(-90deg);
+}
+
+/* Adding procedural texture to wood sides */
+.theme-wood .board-side::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(90deg, rgba(0,0,0,0.15) 0px, rgba(0,0,0,0.15) 2px, transparent 2px, transparent 15px);
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* Board shadow floating underneath */
+.board-shadow {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  clip-path: polygon(50% 5%, 5% 83%, 95% 83%);
+  background: rgba(0, 0, 0, 0.45);
+  filter: blur(16px);
+  transform: translateZ(calc(var(--board-depth) / -2 - 8px)) scale(0.98);
+  pointer-events: none;
+}
+
+.theme-neon .board-shadow {
+  background: rgba(0, 242, 254, 0.15);
+  filter: blur(24px);
+  transform: translateZ(calc(var(--board-depth) / -2 - 4px)) scale(1.02);
+}
+
+/* --------------------------------------------------------------------------
+   9. Circular Hole Recesses
+   -------------------------------------------------------------------------- */
+
+.holes-container {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  transform-style: preserve-3d;
+}
+
+.hole {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  margin-left: -22px;
+  margin-top: -22px;
+  border-radius: 50%;
+  background: var(--hole-bg);
+  box-shadow: var(--hole-shadow);
+  border: 1px solid var(--hole-border);
+  transform-style: preserve-3d;
+  cursor: default;
+}
+
+/* Interactive highlight ring for valid jump targets */
+.hole::after {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  right: -6px;
+  bottom: -6px;
+  border-radius: 50%;
+  border: 2px dashed var(--accent-color);
+  opacity: 0;
+  transform: scale(0.7) translateZ(1px);
+  transition: all var(--transition-smooth);
+  pointer-events: none;
+}
+
+.hole.valid-target {
+  cursor: pointer;
+}
+
+.hole.valid-target::after {
+  opacity: 1;
+  transform: scale(1) translateZ(1px);
+  animation: target-pulse 1.5s infinite linear;
+}
+
+@keyframes target-pulse {
+  0% { transform: rotate(0deg) scale(1) translateZ(1px); box-shadow: 0 0 0 rgba(245, 158, 11, 0); }
+  50% { transform: rotate(180deg) scale(1.05) translateZ(1px); box-shadow: 0 0 10px var(--accent-color); }
+  100% { transform: rotate(360deg) scale(1) translateZ(1px); box-shadow: 0 0 0 rgba(245, 158, 11, 0); }
+}
+
+/* --------------------------------------------------------------------------
+   10. Clickable 3D Pegs (Layered CSS 3D Constructs)
+   -------------------------------------------------------------------------- */
+
+.peg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  transform-style: preserve-3d;
+  cursor: pointer;
+  z-index: 10;
+  /* Peg stands up in the Z-axis of the top board face */
+  transform: translateZ(4px);
+  transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1.25), opacity 0.3s;
+}
+
+/* Subtle flat shadow cast on the board directly under the peg */
+.peg-shadow {
+  position: absolute;
+  top: 10%;
+  left: 10%;
+  width: 80%;
+  height: 80%;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6);
+  filter: blur(4px);
+  transform: translateZ(-2px);
+  transition: all var(--transition-smooth);
+  pointer-events: none;
+}
+
+.theme-neon .peg-shadow {
+  background: var(--peg-glow, rgba(0,0,0,0.8));
+  filter: blur(6px);
+}
+
+/* Extruded cylindrical shaft of the peg
+   We make it from a set of rotated 3D vertical panels representing sides
+*/
+.peg-cylinder {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  left: 10px;
+  top: 10px;
+  transform-style: preserve-3d;
+}
+
+.peg-face {
+  position: absolute;
+  width: 8px; /* width of a segment */
+  height: 26px; /* height of column */
+  background: var(--peg-color);
+  left: 8px; /* center of 24px box: (24-8)/2 */
+  top: -1px;
+  transform-style: preserve-3d;
+  border-radius: 2px;
+}
+
+/* A 6-sided hexagonal prism cylinder (pure CSS 3D) */
+.peg-face-1 { transform: rotateY(0deg) translateZ(10px); }
+.peg-face-2 { transform: rotateY(60deg) translateZ(10px); filter: brightness(0.85); }
+.peg-face-3 { transform: rotateY(120deg) translateZ(10px); filter: brightness(0.7); }
+.peg-face-4 { transform: rotateY(180deg) translateZ(10px); filter: brightness(0.65); }
+.peg-face-5 { transform: rotateY(240deg) translateZ(10px); filter: brightness(0.75); }
+.peg-face-6 { transform: rotateY(300deg) translateZ(10px); filter: brightness(0.9); }
+
+/* The colorful glossy spherical head of the peg sitting on top */
+.peg-head {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  left: 6px;
+  top: 6px;
+  border-radius: 50%;
+  background: var(--peg-color);
+  box-shadow: 
+    inset -3px -3px 8px rgba(0,0,0,0.4),
+    inset 4px 4px 10px rgba(255,255,255,0.4),
+    0 0 5px rgba(0,0,0,0.3);
+  transform: translateZ(26px); /* sit at the top of the shaft */
+  transition: all var(--transition-bounce);
+}
+
+/* Highlight specularity (white shiny point) */
+.peg-head::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  width: 8px;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  filter: blur(0.5px);
+}
+
+/* Cyber Neon glowing head */
+.theme-neon .peg-head {
+  box-shadow: 
+    inset -2px -2px 6px rgba(0,0,0,0.2),
+    inset 3px 3px 8px rgba(255,255,255,0.5),
+    0 0 15px var(--peg-glow);
+}
+
+/* Aurora Frost liquid jewel head */
+.theme-glass .peg-head {
+  box-shadow: 
+    inset -3px -3px 8px rgba(0,0,0,0.25),
+    inset 3px 3px 8px rgba(255,255,255,0.6),
+    0 0 10px var(--peg-glow);
+  backdrop-filter: blur(2px);
+}
+
+/* --- INTERACTIVE STATES --- */
+
+/* Hover state */
+.peg:hover {
+  transform: translateZ(12px) scale(1.05);
+}
+
+.peg:hover .peg-shadow {
+  transform: translateZ(-8px) scale(0.9);
+  filter: blur(6px);
+  background: rgba(0, 0, 0, 0.4);
+}
+
+/* Selected state (Floats and glows) */
+.peg.selected {
+  transform: translateZ(36px) scale(1.1);
+  animation: selected-float 2s infinite alternate ease-in-out;
+}
+
+.peg.selected .peg-shadow {
+  transform: translateZ(-30px) scale(0.7);
+  filter: blur(10px);
+  background: rgba(0, 0, 0, 0.35);
+  box-shadow: 0 0 20px var(--peg-glow);
+}
+
+.peg.selected .peg-head {
+  animation: selected-glow 2s infinite alternate ease-in-out;
+}
+
+@keyframes selected-float {
+  0% { transform: translateZ(32px) scale(1.08); }
+  100% { transform: translateZ(42px) scale(1.12); }
+}
+
+@keyframes selected-glow {
+  0% { filter: brightness(1); }
+  100% { filter: brightness(1.2) saturate(1.2); box-shadow: inset -2px -2px 6px rgba(0,0,0,0.2), inset 3px 3px 8px rgba(255,255,255,0.6), 0 0 24px var(--peg-glow); }
+}
+
+/* Removing animation (Jumped) */
+.peg.removing {
+  animation: poof-out 0.35s forwards ease-in;
+}
+
+@keyframes poof-out {
+  0% { transform: translateZ(8px) scale(1); opacity: 1; }
+  100% { transform: translateZ(50px) scale(0.1); opacity: 0; filter: blur(5px); }
+}
+
+/* 3D Arc Jump animation coordinated via CSS or dynamic keyframes */
+.peg.jumping {
+  transition: none !important; /* Suspend base transition for custom JS trajectory */
+}
+
+/* --------------------------------------------------------------------------
+   11. Dialog Modals & Animations (Top Layer)
+   -------------------------------------------------------------------------- */
+
+/* Native dialog styling using modern standard styles */
+.modal-dialog {
+  border: none;
+  background: transparent;
+  color: var(--text-main);
+  padding: 0;
+  max-width: 500px;
+  width: 90%;
+  margin: auto;
+  border-radius: 20px;
+  overflow: visible;
+  outline: none;
+}
+
+.modal-content {
+  background: var(--panel-bg);
+  border: var(--panel-border);
+  border-radius: 20px;
+  padding: 24px;
+  backdrop-filter: blur(25px) saturate(120%);
+  -webkit-backdrop-filter: blur(25px) saturate(120%);
+  box-shadow: var(--panel-shadow), 0 20px 50px rgba(0,0,0,0.5);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: relative;
+}
+
+/* Dynamic glow effects inside modals */
+.theme-neon .modal-content {
+  box-shadow: var(--panel-shadow), 0 0 30px rgba(0, 242, 254, 0.2);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  padding-bottom: 12px;
+}
+
+.modal-header h2 {
+  font-family: var(--font-primary);
+  font-size: 20px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.modal-header h2 i {
+  color: var(--accent-color);
+  text-shadow: var(--accent-glow);
+}
+
+.close-modal-btn {
+  background: transparent;
+  border: none;
+  font-size: 28px;
+  color: var(--text-muted);
+  cursor: pointer;
+  line-height: 1;
+  transition: color var(--transition-smooth);
+}
+
+.close-modal-btn:hover {
+  color: #ef4444;
+}
+
+.modal-body {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--text-main);
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding-top: 16px;
+}
+
+/* Dialog open state and transitions using allow-discrete & @starting-style */
+.modal-dialog[open] {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+
+  @starting-style {
+    opacity: 0;
+    transform: scale(0.9) translateY(20px);
+  }
+}
+
+.modal-dialog {
+  opacity: 0;
+  transform: scale(0.9) translateY(20px);
+  transition: opacity 0.3s, transform 0.3s, display 0.3s, overlay 0.3s;
+  transition-behavior: allow-discrete;
+}
+
+/* Animate standard backdrop */
+.modal-dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0);
+  transition: display 0.3s allow-discrete, overlay 0.3s allow-discrete, background-color 0.3s ease-out;
+}
+
+.modal-dialog[open]::backdrop {
+  background-color: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(4px);
+  
+  @starting-style {
+    background-color: rgba(0, 0, 0, 0);
+    backdrop-filter: blur(0px);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   12. Victory Card & Game Over Screens
+   -------------------------------------------------------------------------- */
+
+.victory-medal-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.victory-medal {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fbbf24, #d97706);
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 36px;
+  color: #fff;
+  animation: award-bounce 1s infinite alternate ease-in-out;
+}
+
+@keyframes award-bounce {
+  0% { transform: translateY(0) rotate(-5deg); }
+  100% { transform: translateY(-8px) rotate(5deg); }
+}
+
+.victory-rank-text {
+  text-align: center;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--accent-color);
+  text-shadow: var(--accent-glow);
+  margin-bottom: 6px;
+}
+
+.victory-desc-text {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.victory-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  background: rgba(0,0,0,0.15);
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.03);
+}
+
+.v-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.v-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.v-val {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.long-btn {
+  width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   13. Interactive 3D Tutorial & Anchored Bubbles
+   -------------------------------------------------------------------------- */
+
+.tutorial-step-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tutorial-graphic {
+  width: 100%;
+  height: 120px;
+  background: rgba(0,0,0,0.25);
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 24px;
+  color: var(--accent-color);
+  border: 1px dashed rgba(255,255,255,0.05);
+}
+
+.tutorial-step-text {
+  font-size: 14px;
+  color: var(--text-main);
+  line-height: 1.6;
+}
+
+.highlight-node {
+  animation: node-flash 1s infinite alternate;
+}
+
+@keyframes node-flash {
+  0% { outline: 2px solid transparent; }
+  100% { outline: 2px solid var(--accent-color); box-shadow: 0 0 15px var(--accent-color); }
+}
+
+/* --------------------------------------------------------------------------
+   14. App Footer
+   -------------------------------------------------------------------------- */
+
+.app-footer {
+  text-align: center;
+  padding: 16px;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 24px;
+  border-top: 1px solid rgba(255,255,255,0.04);
+}
+
+/* --------------------------------------------------------------------------
+   15. Accessibility & Responsiveness
+   -------------------------------------------------------------------------- */
+
+/* Hide standard SVG filter elements from layout */
+.svg-filters {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+/* Focus styling for keyboard accessibility */
+button:focus-visible, select:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-delay: 0s !important;
+    animation-duration: 0.1s !important;
+    transition-duration: 0.1s !important;
+  }
+  
+  .aurora-glow, .bg-effects {
+    animation: none !important;
+  }
+
+  .board-container-3d {
+    transition: none !important;
+  }
+}
+
+/* Media queries for premium responsive grid adaptions */
+@media (max-width: 1100px) {
+  .game-layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+  }
+
+  .side-panel {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .left-panel { order: 2; }
+  .play-space { order: 1; height: 500px; }
+  .right-panel { order: 3; }
+}
+
+@media (max-width: 768px) {
+  .app-container {
+    padding: 12px;
+  }
+  
+  .app-header {
+    flex-direction: column;
+    gap: 16px;
+    align-items: stretch;
+  }
+
+  .logo {
+    justify-content: center;
+  }
+
+  .header-controls {
+    justify-content: space-between;
+  }
+
+  .side-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .scene-viewport {
+    height: 400px;
+  }
+
+  /* Scale down the 3D board slightly for mobile viewports */
+  .board-container-3d {
+    transform: scale(0.85) rotateX(42deg) rotateY(0deg) rotateZ(-30deg);
+  }
+}
+
+@media (max-width: 480px) {
+  .board-container-3d {
+    transform: scale(0.7) rotateX(42deg) rotateY(0deg) rotateZ(-30deg);
+  }
+}

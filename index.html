@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Antigravity 3D Peg Solitaire | Cracker Barrel Classic</title>
+  <meta name="description" content="Experience the classic Cracker Barrel peg solitaire game in stunning, premium 3D with three immersive themes, interactive camera rotation, and native synthesized sound effects.">
+  
+  <!-- Modern Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Game Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="theme-wood">
+  <!-- Dynamic Background Effects -->
+  <div class="bg-effects">
+    <div class="aurora-glow"></div>
+    <div class="neon-particles"></div>
+  </div>
+
+  <div class="app-container">
+    <!-- Header Navigation -->
+    <header class="app-header">
+      <div class="logo">
+        <span class="logo-icon"><i class="fa-solid fa-cube"></i></span>
+        <h1>ANTIGRAVITY <span class="accent">SOLITAIRE</span></h1>
+      </div>
+      
+      <div class="header-controls">
+        <button id="btn-tutorial" class="control-btn" title="How to Play" aria-label="Open Tutorial">
+          <i class="fa-solid fa-circle-question"></i>
+          <span>Tutorial</span>
+        </button>
+        <button id="btn-mute" class="control-btn" title="Toggle Sound" aria-label="Toggle Sound">
+          <i id="mute-icon" class="fa-solid fa-volume-high"></i>
+        </button>
+        <div class="theme-selector">
+          <button id="btn-theme-wood" class="theme-btn active" title="Classic Wood" aria-label="Wood Theme">
+            <i class="fa-solid fa-tree"></i>
+          </button>
+          <button id="btn-theme-neon" class="theme-btn" title="Cyber Neon" aria-label="Neon Theme">
+            <i class="fa-solid fa-bolt"></i>
+          </button>
+          <button id="btn-theme-glass" class="theme-btn" title="Aurora Frost" aria-label="Glass Theme">
+            <i class="fa-solid fa-snowflake"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Game Area -->
+    <main class="game-layout">
+      <!-- Left Panel: Stats & Controls -->
+      <section class="game-panel side-panel left-panel">
+        <div class="panel-section stats-card">
+          <h2>GAME STATUS</h2>
+          <div class="stats-grid">
+            <div class="stat-box">
+              <span class="stat-label">Pegs Left</span>
+              <span id="stat-pegs" class="stat-value">14</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Moves</span>
+              <span id="stat-moves" class="stat-value">0</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Time</span>
+              <span id="stat-time" class="stat-value">00:00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-section history-controls">
+          <button id="btn-undo" class="action-btn secondary-btn" disabled title="Undo Move">
+            <i class="fa-solid fa-arrow-rotate-left"></i> Undo
+          </button>
+          <button id="btn-redo" class="action-btn secondary-btn" disabled title="Redo Move">
+            <i class="fa-solid fa-arrow-rotate-right"></i> Redo
+          </button>
+        </div>
+
+        <div class="panel-section game-controls">
+          <h2>PRESETS & ACTIONS</h2>
+          <div class="control-group">
+            <label for="select-empty-hole">Starting Empty Hole:</label>
+            <select id="select-empty-hole" class="custom-select">
+              <option value="0" selected>Top Apex (Hole 0)</option>
+              <option value="4">Center (Hole 4)</option>
+              <option value="12">Bottom Center (Hole 12)</option>
+              <option value="random">Random Hole</option>
+            </select>
+          </div>
+          <button id="btn-restart" class="action-btn primary-btn">
+            <i class="fa-solid fa-rotate-right"></i> Restart Game
+          </button>
+        </div>
+      </section>
+
+      <!-- Center Panel: The 3D Play Space -->
+      <section class="play-space">
+        <div class="interaction-hint">
+          <i class="fa-solid fa-arrows-spin"></i> Click & Drag to Rotate Board
+        </div>
+        
+        <!-- The Camera Perspective Container -->
+        <div class="scene-viewport">
+          <div id="board-container" class="board-container-3d">
+            <!-- 3D Board Extruded Pedestal -->
+            <div class="board-3d">
+              
+              <!-- Top Face -->
+              <div class="board-face board-top">
+                <!-- Outer Triangle Border (Glow effect for Neon theme) -->
+                <div class="board-triangle-border"></div>
+                
+                <!-- The 15 Holes Grid -->
+                <div class="holes-container" id="holes-container">
+                  <!-- Generated by game.js -->
+                </div>
+              </div>
+              
+              <!-- 3D Extruded Sides -->
+              <!-- Bottom Side -->
+              <div class="board-side board-side-bottom"></div>
+              <!-- Left Side -->
+              <div class="board-side board-side-left"></div>
+              <!-- Right Side -->
+              <div class="board-side board-side-right"></div>
+              
+              <!-- Floating Dynamic Shadow -->
+              <div class="board-shadow"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="camera-footer">
+          <button id="btn-reset-camera" class="action-btn secondary-btn compact-btn" title="Reset View Angle">
+            <i class="fa-solid fa-camera"></i> Reset Camera
+          </button>
+        </div>
+      </section>
+
+      <!-- Right Panel: Instructions & Scoring Rules -->
+      <section class="game-panel side-panel right-panel">
+        <div class="panel-section instruction-card">
+          <h2>HOW TO PLAY</h2>
+          <ul class="instruction-list">
+            <li>Select a peg by clicking or tapping on it.</li>
+            <li>Jump over an <strong>adjacent</strong> peg into an empty hole.</li>
+            <li>The jumped peg will be removed from the board.</li>
+            <li>Keep jumping until <strong>no valid moves</strong> remain.</li>
+          </ul>
+        </div>
+
+        <div class="panel-section scoring-card">
+          <h2>SCORING CRITERIA</h2>
+          <div class="scoring-legend">
+            <div class="legend-row gold">
+              <span class="peg-count">1 Peg</span>
+              <span class="peg-rank">You're a Genius!</span>
+            </div>
+            <div class="legend-row silver">
+              <span class="peg-count">2 Pegs</span>
+              <span class="peg-rank">You're Purty Smart</span>
+            </div>
+            <div class="legend-row bronze">
+              <span class="peg-count">3 Pegs</span>
+              <span class="peg-rank">Just Plain Average</span>
+            </div>
+            <div class="legend-row bad">
+              <span class="peg-count">4+ Pegs</span>
+              <span class="peg-rank">Eg-no-ra-mus!</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- App Footer -->
+    <footer class="app-footer">
+      <p>&copy; 2026 Antigravity Team. Crafted with pure CSS 3D & Web Audio API. Set subdirectory as active workspace to run dev servers.</p>
+    </footer>
+  </div>
+
+  <!-- Dialog Modals -->
+
+  <!-- Tutorial Modal -->
+  <dialog id="dialog-tutorial" class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2><i class="fa-solid fa-graduation-cap"></i> Interactive Tutorial</h2>
+        <button class="close-modal-btn" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="tutorial-step-content" class="tutorial-step-wrapper">
+          <!-- Populated by game.js -->
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-tutorial-prev" class="action-btn secondary-btn" disabled>Back</button>
+        <button id="btn-tutorial-next" class="action-btn primary-btn">Next</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Game Over / Victory Modal -->
+  <dialog id="dialog-gameover" class="modal-dialog">
+    <div class="modal-content victory-content">
+      <div class="modal-header">
+        <h2 id="gameover-title">Game Over</h2>
+        <button class="close-modal-btn" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="victory-medal-wrapper">
+          <div id="victory-medal" class="victory-medal">
+            <i class="fa-solid fa-award"></i>
+          </div>
+        </div>
+        <h3 id="victory-rank" class="victory-rank-text">You're a Genius!</h3>
+        <p id="victory-message" class="victory-desc-text">Outstanding play! You solved the puzzle with exactly 1 peg left.</p>
+        
+        <div class="victory-stats">
+          <div class="v-stat">
+            <span class="v-label">Pegs Left</span>
+            <span id="v-pegs" class="v-val">1</span>
+          </div>
+          <div class="v-stat">
+            <span class="v-label">Total Moves</span>
+            <span id="v-moves" class="v-val">13</span>
+          </div>
+          <div class="v-stat">
+            <span class="v-label">Time Taken</span>
+            <span id="v-time" class="v-val">01:42</span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-gameover-restart" class="action-btn primary-btn long-btn">
+          <i class="fa-solid fa-rotate-right"></i> Play Again
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- SVG Filters for Procedural Textures & Gradients -->
+  <svg class="svg-filters" width="0" height="0">
+    <defs>
+      <!-- Wood Grain Noise Filter -->
+      <filter id="wood-noise">
+        <feTurbulence type="fractalNoise" baseFrequency="0.01 0.1" numOctaves="3" result="noise" />
+        <feColorMatrix type="matrix" values="
+          1 0 0 0 0.4
+          0 0.8 0 0 0.25
+          0 0 0.6 0 0.15
+          0 0 0 0.4 0" in="noise" result="coloredNoise" />
+        <feComposite operator="arithmetic" k1="0.5" k2="0.5" k3="0" k4="0" in="SourceGraphic" in2="coloredNoise" />
+      </filter>
+      
+      <!-- Glass Noise for Frosted look -->
+      <filter id="glass-noise">
+        <feTurbulence type="fractalNoise" baseFrequency="0.4" numOctaves="1" result="noise" />
+        <feColorMatrix type="matrix" values="
+          1 0 0 0 1
+          0 1 0 0 1
+          0 0 1 0 1
+          0 0 0 0.05 0" in="noise" result="subtleNoise" />
+        <feComposite operator="over" in="subtleNoise" in2="SourceGraphic" />
+      </filter>
+    </defs>
+  </svg>
+  <script src="game.js"></script>
+</body>
+</html>
