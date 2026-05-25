@@ -637,9 +637,15 @@ const game = {
     this.elStatPegs.innerText = this.pegsCount;
     this.elStatMoves.innerText = this.movesCount;
     
-    // Enable/disable history controls
+    // Enable/disable history controls (desktop)
     this.elBtnUndo.disabled = this.history.length === 0;
     this.elBtnRedo.disabled = this.redoStack.length === 0;
+
+    // Sync mobile bottom bar buttons
+    const mUndo = document.getElementById('btn-undo-mobile');
+    const mRedo = document.getElementById('btn-redo-mobile');
+    if (mUndo) mUndo.disabled = this.history.length === 0;
+    if (mRedo) mRedo.disabled = this.redoStack.length === 0;
   },
   
   updateVisualHighlights() {
@@ -724,6 +730,29 @@ const game = {
     this.targetPitch = 42;
     this.targetYaw = -30;
     AudioSynth.playClick();
+  },
+
+  // --- Dynamic Board Scaling for Mobile ---
+  updateBoardScale() {
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const isLandscape = vw > vh;
+    const isShortLandscape = vh <= 500 && isLandscape;
+
+    let scale;
+    if (isShortLandscape) {
+      scale = 0.6;
+    } else if (vw <= 430) {
+      // Small phone portrait: scale relative to width
+      scale = Math.max(0.55, Math.min(0.72, vw / 430 * 0.72));
+    } else if (vw <= 768) {
+      // Normal phone portrait
+      scale = Math.max(0.70, Math.min(0.82, vw / 768 * 0.82));
+    } else {
+      scale = 1;
+    }
+
+    document.documentElement.style.setProperty('--mobile-board-scale', scale);
   },
   
   // --- Binding UI Events ---
@@ -859,14 +888,43 @@ const game = {
       }
     }, { passive: true });
     
+    // NOTE: NOT passive — we need preventDefault() to stop page scrolling
+    // while the user drags to rotate the board on mobile.
     window.addEventListener('touchmove', (e) => {
       if (this.isDraggingCamera && e.touches.length === 1) {
+        e.preventDefault();
         handleDragMove(e.touches[0].clientX, e.touches[0].clientY);
       }
-    }, { passive: true });
+    }, { passive: false });
     
     window.addEventListener('touchend', () => {
       handleDragEnd();
+    });
+
+    // --- Mobile Bottom Action Bar ---
+    const btnUndoMobile = document.getElementById('btn-undo-mobile');
+    const btnRedoMobile = document.getElementById('btn-redo-mobile');
+    const btnRestartMobile = document.getElementById('btn-restart-mobile');
+
+    if (btnUndoMobile) {
+      btnUndoMobile.addEventListener('click', () => this.undo());
+    }
+    if (btnRedoMobile) {
+      btnRedoMobile.addEventListener('click', () => this.redo());
+    }
+    if (btnRestartMobile) {
+      btnRestartMobile.addEventListener('click', () => {
+        this.startNewGame();
+        AudioSynth.playClick();
+      });
+    }
+
+    // --- Dynamic Board Scaling on Resize ---
+    this.updateBoardScale();
+    window.addEventListener('resize', () => this.updateBoardScale());
+    window.addEventListener('orientationchange', () => {
+      // Small delay to let the browser finish the orientation animation
+      setTimeout(() => this.updateBoardScale(), 150);
     });
   },
   

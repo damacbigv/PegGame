@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Antigravity 3D Peg Solitaire | Cracker Barrel Classic</title>
   <meta name="description" content="Experience the classic Cracker Barrel peg solitaire game in stunning, premium 3D with three immersive themes, interactive camera rotation, and native synthesized sound effects.">
   
@@ -55,7 +55,7 @@
     </header>
 
     <!-- Main Game Area -->
-    <main class="game-layout">
+    <main class="game-layout" id="game-layout">
       <!-- Left Panel: Stats & Controls -->
       <section class="game-panel side-panel left-panel">
         <div class="panel-section stats-card">
@@ -76,7 +76,7 @@
           </div>
         </div>
 
-        <div class="panel-section history-controls">
+        <div class="panel-section history-controls desktop-history">
           <button id="btn-undo" class="action-btn secondary-btn" disabled title="Undo Move">
             <i class="fa-solid fa-arrow-rotate-left"></i> Undo
           </button>
@@ -96,7 +96,7 @@
               <option value="random">Random Hole</option>
             </select>
           </div>
-          <button id="btn-restart" class="action-btn primary-btn">
+          <button id="btn-restart" class="action-btn primary-btn desktop-only">
             <i class="fa-solid fa-rotate-right"></i> Restart Game
           </button>
         </div>
@@ -184,8 +184,24 @@
 
     <!-- App Footer -->
     <footer class="app-footer">
-      <p>&copy; 2026 Antigravity Team. Crafted with pure CSS 3D & Web Audio API. Set subdirectory as active workspace to run dev servers.</p>
+      <p>&copy; 2026 Antigravity Team. Crafted with pure CSS 3D &amp; Web Audio API.</p>
     </footer>
+  </div>
+
+  <!-- Mobile Bottom Action Bar -->
+  <div class="mobile-action-bar" id="mobile-action-bar" role="toolbar" aria-label="Game Controls">
+    <button id="btn-undo-mobile" class="mob-btn" disabled title="Undo Move" aria-label="Undo Move">
+      <i class="fa-solid fa-arrow-rotate-left"></i>
+      <span>Undo</span>
+    </button>
+    <button id="btn-restart-mobile" class="mob-btn mob-btn-primary" title="Restart" aria-label="Restart Game">
+      <i class="fa-solid fa-rotate-right"></i>
+      <span>Restart</span>
+    </button>
+    <button id="btn-redo-mobile" class="mob-btn" disabled title="Redo Move" aria-label="Redo Move">
+      <i class="fa-solid fa-arrow-rotate-right"></i>
+      <span>Redo</span>
+    </button>
   </div>
 
   <!-- Dialog Modals -->

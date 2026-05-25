@@ -618,6 +618,8 @@ body {
   perspective: 1000px;
   overflow: visible;
   cursor: grab;
+  /* Prevent browser scroll from hijacking board drag on touch */
+  touch-action: none;
 }
 
 .scene-viewport:active {
@@ -1295,7 +1297,7 @@ body {
 }
 
 /* --------------------------------------------------------------------------
-   15. Accessibility & Responsiveness
+   15. Accessibility & Base Utilities
    -------------------------------------------------------------------------- */
 
 /* Hide standard SVG filter elements from layout */
@@ -1329,7 +1331,92 @@ button:focus-visible, select:focus-visible {
   }
 }
 
-/* Media queries for premium responsive grid adaptions */
+/* --------------------------------------------------------------------------
+   16. Mobile Bottom Action Bar
+   -------------------------------------------------------------------------- */
+
+.mobile-action-bar {
+  display: none; /* Hidden on desktop */
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  background: var(--panel-bg);
+  border-top: var(--panel-border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.4);
+  padding: 10px 16px;
+  /* Safe area inset for home-indicator on iOS */
+  padding-bottom: max(10px, env(safe-area-inset-bottom));
+  padding-left: max(16px, env(safe-area-inset-left));
+  padding-right: max(16px, env(safe-area-inset-right));
+  justify-content: space-around;
+  align-items: center;
+  gap: 12px;
+}
+
+.mob-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: var(--btn-secondary-bg);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  color: var(--text-main);
+  font-family: var(--font-primary);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 10px 8px;
+  min-height: 56px;
+  cursor: pointer;
+  transition: all var(--transition-smooth);
+  letter-spacing: 0.5px;
+}
+
+.mob-btn i {
+  font-size: 18px;
+  margin-bottom: 2px;
+}
+
+.mob-btn:active:not(:disabled) {
+  transform: scale(0.95);
+  background: var(--btn-secondary-hover);
+}
+
+.mob-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.mob-btn-primary {
+  background: var(--btn-primary-bg);
+  border: var(--btn-primary-border) !important;
+  color: var(--text-main);
+  flex: 1.4;
+}
+
+.theme-wood .mob-btn-primary {
+  color: #120b05;
+}
+
+.theme-neon .mob-btn-primary {
+  color: #000;
+}
+
+.mob-btn-primary:active {
+  transform: scale(0.95);
+  box-shadow: var(--accent-glow);
+}
+
+/* --------------------------------------------------------------------------
+   17. Responsive Layout — Tablet (≤ 1100px)
+   -------------------------------------------------------------------------- */
+
 @media (max-width: 1100px) {
   .game-layout {
     grid-template-columns: 1fr;
@@ -1347,41 +1434,280 @@ button:focus-visible, select:focus-visible {
   .right-panel { order: 3; }
 }
 
+/* --------------------------------------------------------------------------
+   18. Responsive Layout — Mobile Portrait (≤ 768px)
+   -------------------------------------------------------------------------- */
+
 @media (max-width: 768px) {
-  .app-container {
-    padding: 12px;
-  }
-  
-  .app-header {
-    flex-direction: column;
-    gap: 16px;
-    align-items: stretch;
+  /* Show the mobile bottom bar */
+  .mobile-action-bar {
+    display: flex;
   }
 
-  .logo {
-    justify-content: center;
+  /* Hide desktop-only controls that are duplicated in bottom bar */
+  .desktop-only {
+    display: none !important;
+  }
+
+  .desktop-history {
+    display: none !important;
+  }
+
+  /* Shrink the app container padding */
+  .app-container {
+    padding: 10px 10px;
+    /* Leave room for the fixed bottom bar */
+    padding-bottom: calc(90px + env(safe-area-inset-bottom));
+  }
+
+  /* Compact header */
+  .app-header {
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .logo h1 {
+    font-size: 16px;
+    letter-spacing: 1px;
+  }
+
+  .logo-icon {
+    font-size: 18px;
   }
 
   .header-controls {
-    justify-content: space-between;
+    gap: 10px;
   }
 
+  /* Hide Tutorial label text on small screens to save space */
+  .control-btn span {
+    display: none;
+  }
+
+  .control-btn {
+    padding: 10px 12px;
+  }
+
+  /* Stats panel: horizontal row instead of vertical */
+  .stats-grid {
+    flex-direction: row;
+    gap: 8px;
+  }
+
+  .stat-box {
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 6px;
+    gap: 4px;
+    text-align: center;
+  }
+
+  .stat-label {
+    font-size: 10px;
+  }
+
+  .stat-value {
+    font-size: 18px;
+  }
+
+  /* Side panels: single compact strip */
   .side-panel {
     grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  /* Panel sections tighter */
+  .panel-section {
+    padding: 14px;
+    gap: 10px;
+  }
+
+  /* Play space: let board be the hero */
+  .play-space {
+    order: 1;
+    padding: 8px;
+    border-radius: 14px;
+    height: auto;
+    min-height: 340px;
   }
 
   .scene-viewport {
-    height: 400px;
+    height: min(62vw, 380px);
   }
 
-  /* Scale down the 3D board slightly for mobile viewports */
+  /* Scale board to fit viewport width */
   .board-container-3d {
-    transform: scale(0.85) rotateX(42deg) rotateY(0deg) rotateZ(-30deg);
+    transform: scale(var(--mobile-board-scale, 0.78)) rotateX(42deg) rotateY(0deg) rotateZ(-30deg);
+    transform-origin: center center;
+  }
+
+  /* Stack panels below board */
+  .left-panel { order: 2; }
+  .right-panel { order: 3; }
+
+  /* Hide the footer on mobile to save space */
+  .app-footer {
+    display: none;
+  }
+
+  /* Interaction hint smaller */
+  .interaction-hint {
+    font-size: 10px;
+    padding: 4px 10px;
+    top: 10px;
+  }
+
+  /* Camera button */
+  .camera-footer {
+    bottom: 10px;
+  }
+
+  /* Modal fits full width on mobile */
+  .modal-dialog {
+    max-width: 95vw;
+    width: 95vw;
+  }
+
+  .modal-content {
+    padding: 16px;
+    gap: 14px;
   }
 }
 
-@media (max-width: 480px) {
+/* --------------------------------------------------------------------------
+   19. Responsive Layout — Small Phone Portrait (≤ 430px)
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 430px) {
+  .scene-viewport {
+    height: min(70vw, 320px);
+  }
+
   .board-container-3d {
-    transform: scale(0.7) rotateX(42deg) rotateY(0deg) rotateZ(-30deg);
+    transform: scale(var(--mobile-board-scale, 0.68)) rotateX(42deg) rotateY(0deg) rotateZ(-30deg);
+  }
+
+  .app-header {
+    padding: 10px 12px;
+  }
+
+  .logo h1 {
+    font-size: 14px;
+  }
+
+  .stat-value {
+    font-size: 16px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   20. Responsive Layout — Landscape Phone (short viewport ≤ 500px tall)
+   -------------------------------------------------------------------------- */
+
+@media (max-height: 500px) and (orientation: landscape) {
+  /* Landscape two-column layout: board left | info right */
+  .game-layout {
+    display: grid;
+    grid-template-columns: 1fr 260px;
+    grid-template-rows: 1fr;
+    gap: 10px;
+    flex: 1;
+  }
+
+  .play-space {
+    order: 1;
+    grid-column: 1;
+    grid-row: 1 / -1;
+    min-height: unset;
+    height: 100%;
+    padding: 4px;
+  }
+
+  .scene-viewport {
+    height: calc(100vh - 100px);
+    max-height: 380px;
+  }
+
+  /* Board smaller to fit the short landscape viewport */
+  .board-container-3d {
+    transform: scale(0.6) rotateX(42deg) rotateY(0deg) rotateZ(-30deg);
+  }
+
+  /* Combine both panels into the right column */
+  .left-panel {
+    order: 2;
+    grid-column: 2;
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow-y: auto;
+    max-height: calc(100vh - 100px);
+  }
+
+  /* Hide the how-to-play and scoring panels in landscape (too small) */
+  .right-panel {
+    display: none;
+  }
+
+  /* Compact the left panel sections */
+  .left-panel .panel-section {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .stats-grid {
+    flex-direction: row;
+    gap: 6px;
+  }
+
+  .stat-box {
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px 4px;
+    text-align: center;
+  }
+
+  .stat-label { font-size: 9px; }
+  .stat-value { font-size: 14px; }
+
+  /* Compact header */
+  .app-header {
+    padding: 8px 12px;
+    margin-bottom: 8px;
+  }
+
+  .logo h1 { font-size: 14px; }
+  .logo-icon { font-size: 16px; }
+
+  /* Reduce bottom bar height for landscape */
+  .mobile-action-bar {
+    padding: 6px 16px;
+    padding-bottom: max(6px, env(safe-area-inset-bottom));
+  }
+
+  .mob-btn {
+    min-height: 44px;
+    font-size: 10px;
+    padding: 6px 8px;
+  }
+
+  .mob-btn i {
+    font-size: 15px;
+  }
+
+  /* Hide the desktop history controls – already hidden on mobile */
+  .desktop-history {
+    display: none !important;
+  }
+
+  .app-container {
+    padding: 8px 8px;
+    padding-bottom: calc(68px + env(safe-area-inset-bottom));
   }
 }
