@@ -1462,24 +1462,24 @@ button:focus-visible, select:focus-visible {
 
   /* Compact header */
   .app-header {
-    padding: 12px 14px;
-    margin-bottom: 12px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
     flex-direction: row;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 8px;
   }
 
   .logo h1 {
-    font-size: 16px;
-    letter-spacing: 1px;
+    font-size: 14px;
+    letter-spacing: 0.5px;
   }
 
   .logo-icon {
-    font-size: 18px;
+    font-size: 16px;
   }
 
   .header-controls {
-    gap: 10px;
+    gap: 8px;
   }
 
   /* Hide Tutorial label text on small screens to save space */
@@ -1517,13 +1517,13 @@ button:focus-visible, select:focus-visible {
   /* Side panels: single compact strip */
   .side-panel {
     grid-template-columns: 1fr;
-    gap: 10px;
+    gap: 8px;
   }
 
   /* Panel sections tighter */
   .panel-section {
-    padding: 14px;
-    gap: 10px;
+    padding: 10px 12px;
+    gap: 8px;
   }
 
   /* Play space: let board be the hero */
@@ -1612,7 +1612,7 @@ button:focus-visible, select:focus-visible {
   /* Landscape two-column layout: board left | info right */
   .game-layout {
     display: grid;
-    grid-template-columns: 1fr 260px;
+    grid-template-columns: 1fr 220px;
     grid-template-rows: 1fr;
     gap: 10px;
     flex: 1;
@@ -1634,7 +1634,7 @@ button:focus-visible, select:focus-visible {
 
   /* Board smaller to fit the short landscape viewport */
   .board-container-3d {
-    transform: scale(0.6) rotateX(42deg) rotateY(0deg) rotateZ(-30deg);
+    transform: scale(var(--mobile-board-scale, 0.5)) rotateX(42deg) rotateY(0deg) rotateZ(-30deg);
   }
 
   /* Combine both panels into the right column */

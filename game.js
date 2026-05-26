@@ -741,13 +741,13 @@ const game = {
 
     let scale;
     if (isShortLandscape) {
-      scale = 0.6;
+      scale = Math.min(0.5, vh / 500 * 0.5);
     } else if (vw <= 430) {
-      // Small phone portrait: scale relative to width
-      scale = Math.max(0.55, Math.min(0.72, vw / 430 * 0.72));
+      // Small phone portrait: scale relative to available width minus padding
+      scale = Math.min(0.6, (vw - 40) / 400);
     } else if (vw <= 768) {
       // Normal phone portrait
-      scale = Math.max(0.70, Math.min(0.82, vw / 768 * 0.82));
+      scale = Math.min(0.7, (vw - 60) / 400);
     } else {
       scale = 1;
     }
